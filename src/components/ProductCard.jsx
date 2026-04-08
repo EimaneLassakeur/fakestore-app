@@ -1,6 +1,20 @@
+import { useNavigate } from 'react-router-dom';
+
 export default function ProductCard({ product, onAddToCart }) {
+  const navigate = useNavigate();
+
   return (
-    <div className="product-card">
+    <div
+      className="product-card"
+      onClick={() => navigate(`/product/${product.id}`)}
+      role="button"
+      tabIndex={0}
+      onKeyDown={(e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          navigate(`/product/${product.id}`);
+        }
+      }}
+    >
       <img
         src={product.image}
         alt={product.title}
@@ -27,7 +41,10 @@ export default function ProductCard({ product, onAddToCart }) {
         </div>
         <button
           className="add-to-cart-btn"
-          onClick={() => onAddToCart(product)}
+          onClick={(e) => {
+            e.stopPropagation();
+            onAddToCart(product);
+          }}
         >
           Add to Cart
         </button>
